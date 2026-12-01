@@ -1,0 +1,27 @@
+{
+  "name": "threadle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Threadle – link the colors puzzle game",
+  "scripts": {
+    "build": "esbuild src/native.js --bundle --minify --format=iife --target=chrome89 --outfile=www/native.js",
+    "android:setup": "npm run build && npx cap add android && node scripts/patch-android.js && npx capacitor-assets generate --android && npx cap sync android",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "8.2.1",
+    "@capacitor/android": "8.5.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.5.3",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "3.0.5",
+    "@capacitor/cli": "8.5.3",
+    "@fontsource/bricolage-grotesque": "5.3.0",
+    "esbuild": "0.28.2"
+  }
+}
